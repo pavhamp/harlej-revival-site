@@ -6,12 +6,13 @@ ErrorDocument 404 /404.html
 AddDefaultCharset utf-8
 
 # --- Přesměrování na HTTPS ---
-# Zapněte (odstraňte # u 4 řádků níže) až ve chvíli, kdy na doméně funguje HTTPS certifikát.
-# <IfModule mod_rewrite.c>
-#   RewriteEngine On
-#   RewriteCond %{HTTPS} !=on
-#   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
-# </IfModule>
+# Certifikát Let's Encrypt pro harlejrevival.cz i www.harlejrevival.cz je aktivní.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
 
 # --- Soubory, které se nemají zobrazit ---
 <FilesMatch "^(_lib\.php|config\.php|config\.example\.php)$">

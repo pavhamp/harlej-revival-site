@@ -64,8 +64,8 @@ Ruční nahrání přes FTP níže pak není potřeba (kromě kroků 1, 4, 5 a 6
 4. **Práva k zápisu:** složka `www/storage/` musí být zapisovatelná pro PHP
    (obvykle je, jinak nastavte práva 755 nebo 775).
 5. **Doména:** v administraci VEDOS napojte doménu na webhosting a zapněte
-   HTTPS certifikát (Let's Encrypt). Až HTTPS funguje, odkomentujte v
-   `www/.htaccess` blok „Přesměrování na HTTPS“.
+   HTTPS certifikát (Let's Encrypt). Hotovo: certifikát je aktivní a
+   `.htaccess` přesměrovává všechny adresy z `http://` na `https://`.
 6. **Adresy webu:** v `public/index.html` (OG tagy, JSON-LD), `public/sitemap.xml`
    a `public/robots.txt` je nastavená doména `https://harlejrevival.cz`.
 
