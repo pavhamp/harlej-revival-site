@@ -4,3 +4,4 @@ node_modules/
 public/storage/*
 !public/storage/.htaccess
 public/api/config.php
+.claude/
